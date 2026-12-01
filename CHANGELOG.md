@@ -2,6 +2,75 @@
 All notable changes to this project will be documented in this file.
 
 
+## [3.0.0] - 2026-12-01
+More details: https://github.com/openlawlibrary/pygls/releases/tag/v3.0.0
+
+### Bug Fixes
+
+- Ignore responses to cancelled request futures ([#621](https://github.com/openlawlibrary/pygls/issues/621))
+- Add type annotations for decorators
+- Handle offsets in empty documents
+- Apply empty notebook metadata updates
+- Snapshot request futures during shutdown
+- Release completed work-done progress tokens
+- Use inspect.iscoroutinefunction instead of the deprecated asyncio one
+- Release completed outgoing request state
+
+### CI
+
+- Allow mIxEd CasE commit messageS
+- Add zizmor workflow
+- Add dependabot config for github actions
+- Bump versions
+- Use hynek/build-and-inspect-python-package
+- Disable cache for releases
+- Dependabot, ignore non prod deps
+- Dependabot ignore /docs
+- Renable dependency grouping for github actions
+- Output auto-generated diff on failure
+- `check=False` in scripts to satisfy ruff
+- Use GH Actions concurrency instead of fkirc/skip-duplicate-actions
+
+### Documentation
+
+- Add Sage Language Server to Implementations.md
+- Added py-import-completer to the list of pygls implementations
+- LLM policy in PR template
+- Add how to migrate to v3 guide
+
+### Features
+
+- Add Python 3.15 support
+
+### Miscellaneous Tasks
+
+- Update CHANGELOG.md
+- Update CONTRIBUTORS.md
+- Build offline formats
+- Update pyodide
+- Update pygls-playground dependencies
+- Update devcontainer versions
+- Modernize pygls-playground dependencies
+- Remove outdated instructions
+- Drop eslint
+- Run pyupgrade --py310-plus on manually written code
+- Run pyupgrade as part of the generate_code.py script
+
+### Build
+
+- Bump zizmorcore/zizmor-action
+- Bump the actions group across 1 directory with 8 updates
+- Bump pyodide
+- Bump the uv group across 2 directories with 6 updates
+- Drop python 3.9 from metadata
+- Drop python 3.10 from metadata
+- Bump pyodide
+- Bump the gh-actions group with 2 updates
+- Bump soupsieve
+- V3.0.0
+
+
+
 ## [2.1.1] - 2026-03-25
 More details: https://github.com/openlawlibrary/pygls/releases/tag/v2.1.1
 
