@@ -105,6 +105,52 @@ async def test_client_detect_invalid_json():
 
 @pytest.mark.asyncio
 @pytest.mark.skipif(IS_PYODIDE, reason="Subprocesses are not available on pyodide.")
+async def test_client_server_stderr_does_not_block_the_server():
+    """Ensure that a server writing more to stderr than a pipe buffer holds still
+    answers, when nothing reads its stderr."""
+
+    client = JsonRPCClient()
+    await client.start_io(sys.executable, str(SERVERS / "noisy_stderr.py"))
+
+    try:
+        result = await asyncio.wait_for(
+            client.protocol.send_request_async("get/answer", {}, msg_id=1),
+            timeout=10.0,
+        )
+        assert result.answer == 42
+    finally:
+        client.protocol.notify("exit", {})
+        await asyncio.wait_for(client.stop(), timeout=5.0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(IS_PYODIDE, reason="Subprocesses are not available on pyodide.")
+async def test_client_server_stderr_can_be_redirected(tmp_path: pathlib.Path):
+    """Ensure that a ``stderr`` keyword argument to ``start_io`` reaches the server
+    process."""
+
+    log = tmp_path / "server-stderr.log"
+    client = JsonRPCClient()
+    with log.open("wb") as stderr:
+        await client.start_io(
+            sys.executable, str(SERVERS / "noisy_stderr.py"), stderr=stderr
+        )
+
+    try:
+        result = await asyncio.wait_for(
+            client.protocol.send_request_async("get/answer", {}, msg_id=1),
+            timeout=10.0,
+        )
+        assert result.answer == 42
+    finally:
+        client.protocol.notify("exit", {})
+        await asyncio.wait_for(client.stop(), timeout=5.0)
+
+    assert log.stat().st_size == 1024 * 1024
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(IS_PYODIDE, reason="Subprocesses are not available on pyodide.")
 async def test_client_large_responses():
     """Ensure that the client can correctly handle large responses from a server."""
 

@@ -82,7 +82,13 @@ class JsonRPCClient:
         return self.protocol.fm.feature(feature_name, options)
 
     async def start_io(self, cmd: str, *args, **kwargs):
-        """Start the given server and communicate with it over stdio."""
+        """Start the given server and communicate with it over stdio.
+
+        By default the server inherits this process' stderr. Pass ``stderr`` to
+        redirect it, e.g. to a file. If you pass ``asyncio.subprocess.PIPE``, you
+        must read the pipe: a server that fills the pipe buffer blocks on its next
+        write and stops answering.
+        """
 
         logger.debug("Starting server process: %s", " ".join([cmd, *args]))
         server = await asyncio.create_subprocess_exec(
@@ -90,7 +96,6 @@ class JsonRPCClient:
             *args,
             stdout=asyncio.subprocess.PIPE,
             stdin=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
             **kwargs,
         )
 
