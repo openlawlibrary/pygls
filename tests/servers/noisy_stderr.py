@@ -14,8 +14,9 @@ server = JsonRPCServer(JsonRPCProtocol, default_converter)
 
 @server.feature("get/answer")
 def get_answer(*args):
-    sys.stderr.write("x" * (STDERR_BYTES - 1) + "\n")
-    sys.stderr.flush()
+    # bytes, so Windows does not turn "\n" into "\r\n" and change the size
+    sys.stderr.buffer.write(b"x" * (STDERR_BYTES - 1) + b"\n")
+    sys.stderr.buffer.flush()
     return dict(answer=42)
 
 
